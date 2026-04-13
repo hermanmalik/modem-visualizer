@@ -1,0 +1,5 @@
+scrape_configs:
+  - job_name: "modem"
+    scrape_interval: 30s
+    static_configs:
+      - targets: ["localhost:9116"]

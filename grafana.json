@@ -1,0 +1,117 @@
+{
+  "title": "Cable Modem",
+  "uid": "modem-snmp",
+  "timezone": "browser",
+  "refresh": "30s",
+  "time": { "from": "now-6h", "to": "now" },
+  "panels": [
+    {
+      "title": "Throughput (Mbps)",
+      "type": "timeseries",
+      "gridPos": { "x": 0, "y": 0, "w": 24, "h": 8 },
+      "targets": [
+        {
+          "expr": "rate(modem_if_in_octets_total[2m]) * 8 / 1e6",
+          "legendFormat": "In  — {{ifdescr}}"
+        },
+        {
+          "expr": "rate(modem_if_out_octets_total[2m]) * 8 / 1e6",
+          "legendFormat": "Out — {{ifdescr}}"
+        }
+      ],
+      "fieldConfig": { "defaults": { "unit": "Mbps" } }
+    },
+    {
+      "title": "DS Power (dBmV)",
+      "type": "timeseries",
+      "gridPos": { "x": 0, "y": 8, "w": 12, "h": 7 },
+      "targets": [
+        { "expr": "modem_ds_power_dbmv", "legendFormat": "Ch {{channel}}" }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "dBmV",
+          "thresholds": {
+            "steps": [
+              { "value": -15, "color": "red" },
+              { "value": -7, "color": "green" },
+              { "value": 7, "color": "green" },
+              { "value": 15, "color": "red" }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "title": "DS SNR (dB)",
+      "type": "timeseries",
+      "gridPos": { "x": 12, "y": 8, "w": 12, "h": 7 },
+      "targets": [
+        { "expr": "modem_ds_snr_db", "legendFormat": "Ch {{channel}}" }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "dB",
+          "thresholds": {
+            "steps": [
+              { "value": 0, "color": "red" },
+              { "value": 30, "color": "yellow" },
+              { "value": 35, "color": "green" }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "title": "US TX Power (dBmV)",
+      "type": "timeseries",
+      "gridPos": { "x": 0, "y": 15, "w": 12, "h": 7 },
+      "targets": [
+        { "expr": "modem_us_power_dbmv", "legendFormat": "Ch {{channel}}" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "dBmV" } }
+    },
+    {
+      "title": "FEC Errors (rate/s)",
+      "type": "timeseries",
+      "gridPos": { "x": 12, "y": 15, "w": 12, "h": 7 },
+      "targets": [
+        {
+          "expr": "rate(modem_ds_corrected_total[5m])",
+          "legendFormat": "Corrected Ch {{channel}}"
+        },
+        {
+          "expr": "rate(modem_ds_uncorrectable_total[5m])",
+          "legendFormat": "Uncorrectable Ch {{channel}}"
+        }
+      ]
+    },
+    {
+      "title": "Uptime",
+      "type": "stat",
+      "gridPos": { "x": 0, "y": 22, "w": 6, "h": 4 },
+      "targets": [{ "expr": "modem_uptime_seconds", "legendFormat": "" }],
+      "fieldConfig": { "defaults": { "unit": "s" } }
+    },
+    {
+      "title": "Scrape Health",
+      "type": "stat",
+      "gridPos": { "x": 6, "y": 22, "w": 6, "h": 4 },
+      "targets": [{ "expr": "modem_scrape_success", "legendFormat": "" }],
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "1": { "text": "OK", "color": "green" },
+                "0": { "text": "FAIL", "color": "red" }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "schemaVersion": 39
+}
